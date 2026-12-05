@@ -1,0 +1,11 @@
+<?php session_start(); ?>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Star Bus | Online Bus Booking</title><link rel="stylesheet" href="assets/css/style.css"></head>
+<body>
+<nav class="navbar"><a class="logo" href="index.php">⭐ Star Bus</a><div class="menu"><a href="index.php">Home</a><a href="search.php">Search Bus</a><a href="my-bookings.php">Bookings</a><a href="contact.php">Contact</a><?php if(isset($_SESSION['user_id'])):?><a href="dashboard.php">Dashboard</a><a class="btn" href="logout.php">Logout</a><?php else:?><a class="btn outline" href="login.php">Login</a><a class="btn" href="register.php">Register</a><?php endif;?></div></nav>
+<section class="hero"><div class="hero-content"><span class="badge">FAST • SAFE • COMFORTABLE</span><h1>Travel Smart.<br>Travel with <strong>Star Bus</strong></h1><p>Book bus tickets online easily and comfortably. Find the best buses, choose your seats and get your ticket instantly.</p>
+<form class="search-box" action="search.php" method="GET"><input name="source" placeholder="From" required><input name="destination" placeholder="To" required><input type="date" name="journey_date" min="<?=date('Y-m-d')?>" value="<?=date('Y-m-d')?>" required><button>Search Buses →</button></form></div></section>
+<section class="section"><h2 class="section-title">Popular Routes</h2><div class="cards">
+<a class="card route-card" href="search.php?source=Delhi&destination=Mumbai&journey_date=<?=date('Y-m-d')?>"><h3>Delhi → Mumbai</h3><p class="muted">Comfortable AC buses</p></a>
+<a class="card route-card" href="search.php?source=Jaipur&destination=Delhi&journey_date=<?=date('Y-m-d')?>"><h3>Jaipur → Delhi</h3><p class="muted">Daily bus services</p></a>
+<a class="card route-card" href="search.php?source=Mumbai&destination=Pune&journey_date=<?=date('Y-m-d')?>"><h3>Mumbai → Pune</h3><p class="muted">Fast and affordable</p></a>
+</div></section><footer class="footer">© <?=date('Y')?> Star Bus • Online Bus Ticket Reservation</footer></body></html>
